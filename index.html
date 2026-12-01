@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#060a11" />
+<meta name="description" content="Internet Architect — a deep Internet infrastructure simulator. Build ASes, peer at IXPs, run BGP, DNS and a global backbone." />
+<title>Internet Architect — Global Network Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+<div id="boot" class="boot">
+  <canvas id="boot-canvas"></canvas>
+  <div class="boot-grid"></div>
+  <div class="boot-wrap">
+    <div class="boot-main">
+      <div class="boot-kicker"><span class="status-dot"></span> NETWORK OPERATIONS SIMULATION · 2026</div>
+      <h1 class="boot-logo">INTERNET<br><em>ARCHITECT</em></h1>
+      <p class="boot-sub">You do not use the Internet. You build and operate it.</p>
+      <div class="boot-brief">
+        <div class="brief-item"><span>01</span><div><b>Build</b><p>Racks, routers, fiber, data centers and submarine capacity.</p></div></div>
+        <div class="brief-item"><span>02</span><div><b>Peer</b><p>Obtain an ASN, announce prefixes, negotiate transit and settlement-free peering.</p></div></div>
+        <div class="brief-item"><span>03</span><div><b>Operate</b><p>Survive route leaks, cable cuts, DDoS, power loss and the global economy.</p></div></div>
+      </div>
+      <div class="boot-ticker"><span id="boot-ticker">LOADING GLOBAL ROUTING TABLE…</span></div>
+    </div>
+    <div class="boot-panel">
+      <div class="boot-panel-head">
+        <span class="mono dim">SESSION / INITIALIZE</span>
+        <span class="mono" id="boot-version">BUILD 2026.1</span>
+      </div>
+      <div id="boot-form-wrap"></div>
+      <div class="boot-panel-foot mono dim">No forced progression. Every specialist path is viable.</div>
+    </div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <aside id="rail">
+    <div class="rail-brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17" stroke="currentColor" stroke-width="1.1"/><circle cx="16" cy="16" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="4" r="2" fill="currentColor"/><circle cx="16" cy="28" r="2" fill="currentColor"/><circle cx="4" cy="16" r="2" fill="currentColor"/><circle cx="28" cy="16" r="2" fill="currentColor"/></svg>
+      </div>
+      <div class="brand-type"><b>IA</b><span>NETOPS</span></div>
+    </div>
+    <nav id="nav" aria-label="Main navigation"></nav>
+    <div class="rail-foot">
+      <button class="rail-org" data-nav="finance" title="Organization overview">
+        <span class="org-avatar" id="rail-avatar">NX</span>
+        <span class="rail-org-text"><b id="rail-org">Nexus Networks</b><em id="rail-asn">AS64500</em></span>
+      </button>
+      <div class="rail-actions">
+        <button class="icon-btn" data-action="save" title="Save game"><svg viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5zM8 3v6h8V3M8 21v-7h8v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <button class="icon-btn" data-action="help" title="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <button class="icon-btn" data-action="settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="workspace">
+    <header id="topbar">
+      <div class="tb-left">
+        <button class="icon-btn menu-btn" data-action="toggle-rail" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="tb-title">
+          <span class="mono dim" id="view-eyebrow">GLOBAL OPERATIONS</span>
+          <h2 id="view-title">Network Overview</h2>
+        </div>
+      </div>
+      <div class="tb-center">
+        <div class="tb-metric">
+          <span class="tb-label">CASH</span>
+          <b class="mono" id="tb-cash">$0</b>
+        </div>
+        <div class="tb-metric">
+          <span class="tb-label">NET / MO</span>
+          <b class="mono" id="tb-net">$0</b>
+        </div>
+        <div class="tb-metric hide-sm">
+          <span class="tb-label">TRAFFIC</span>
+          <b class="mono" id="tb-traffic">0 Gbps</b>
+        </div>
+        <div class="tb-metric hide-md">
+          <span class="tb-label">REPUTATION</span>
+          <b class="mono" id="tb-rep">0</b>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-alerts" id="tb-alerts" title="Active incidents"></div>
+        <div class="clock">
+          <div class="clock-time mono" id="clock-time">00:00</div>
+          <div class="clock-date mono" id="clock-date">01 JAN 2026</div>
+        </div>
+        <div class="speed" id="speed">
+          <button data-speed="0" title="Pause">❚❚</button>
+          <button data-speed="1" class="on">1×</button>
+          <button data-speed="2">2×</button>
+          <button data-speed="4">4×</button>
+          <button data-speed="8">8×</button>
+        </div>
+      </div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <div id="netbar">
+      <span class="nb-item"><i class="status-dot"></i><span id="nb-health">ALL SYSTEMS NOMINAL</span></span>
+      <span class="nb-sep"></span>
+      <span class="nb-item mono" id="nb-as">NO ASN</span>
+      <span class="nb-item mono hide-sm" id="nb-prefixes">0 PREFIXES</span>
+      <span class="nb-item mono hide-sm" id="nb-peers">0 BGP SESSIONS</span>
+      <span class="nb-spacer"></span>
+      <span class="nb-item mono" id="nb-stage">STAGE 0 · LOCAL OPERATOR</span>
+      <span class="nb-item mono hide-md" id="nb-save">AUTOSAVED</span>
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<div id="tooltip" class="tooltip" hidden></div>
+<div id="gl-tip" class="gl-tip"></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
